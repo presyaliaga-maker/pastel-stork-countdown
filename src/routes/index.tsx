@@ -34,7 +34,7 @@ function Index() {
     setTimeout(() => {
       setOpened(true);
       window.scrollTo({ top: 0 });
-    }, 1900);
+    }, 2600);
   };
 
   return (
