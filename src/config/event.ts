@@ -6,8 +6,8 @@ export const EVENT = {
   timeLabel: "3:00 p. m.",
   venue: "Salón de eventos (por confirmar)",
   address: "Dirección del evento, Ciudad",
-  whatsapp: "573000000000", // número con código de país, sin + ni espacios
-  musicSrc: "/music/cancion.mp3", // sube el MP3 autorizado a public/music/cancion.mp3
+  whatsapp: "51934621746", // número con código de país, sin + ni espacios
+  youtubeMusicId: "E4uE8PH4UnA", // ID del video de YouTube con la canción
   schedule: [
     { time: "3:00 p. m.", title: "Bienvenida a los invitados", icon: "🎈" },
     { time: "3:30 p. m.", title: "Presentación de los futuros papitos", icon: "💛" },

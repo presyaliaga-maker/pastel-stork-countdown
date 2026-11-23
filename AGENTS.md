@@ -29,5 +29,5 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- All invitation copy, dates, schedule, links and music path live in src/config/event.ts so content edits never touch components.
+- All invitation copy, dates, schedule, links and music video ID live in src/config/event.ts so content edits never touch components.
 - RSVPs are inserted anonymously into public.rsvps (insert-only RLS); guests can never read responses.
