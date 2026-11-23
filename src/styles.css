@@ -14,18 +14,17 @@
 /*
  * Design system definition.
  *
- * The design lives in this file: oklch color tokens on the shadcn variables
- * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
- * new tokens as needed, font tokens, and custom styles and animations.
+ * Palette: pastel pink + pastel blue (gender reveal), on a blush white base,
+ * with cream and a delicate gold hairline as the only warm accents.
  *
  * The @theme inline block maps CSS custom properties to Tailwind utility
  * classes (e.g. --color-primary -> bg-primary, text-primary).
  *
- * The :root and .dark blocks define the actual color values using oklch.
+ * The :root block defines the actual color values using oklch.
  * All colors MUST use oklch format.
  *
  * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 1. Add the variable to :root (light value)
  * 2. Register it in @theme inline as --color-<name>: var(--<name>)
  */
 
@@ -75,8 +74,10 @@
   --color-cream: var(--cream);
   --color-pink: var(--pink);
   --color-pink-soft: var(--pink-soft);
+  --color-pink-deep: var(--pink-deep);
   --color-blue: var(--blue);
   --color-blue-soft: var(--blue-soft);
+  --color-blue-deep: var(--blue-deep);
   --font-display: "Cormorant Garamond", serif;
   --font-script: "Great Vibes", cursive;
   --font-sans: "Jost", system-ui, sans-serif;
@@ -84,37 +85,43 @@
 
 :root {
   --radius: 1rem;
-  --background: oklch(0.992 0.004 85);
-  --foreground: oklch(0.33 0.025 60);
+  --background: oklch(0.992 0.007 15);
+  --foreground: oklch(0.33 0.03 300);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.33 0.025 60);
+  --card-foreground: oklch(0.33 0.03 300);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.33 0.025 60);
-  --primary: oklch(0.72 0.09 80);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.965 0.015 85);
-  --secondary-foreground: oklch(0.38 0.03 60);
-  --muted: oklch(0.96 0.012 85);
-  --muted-foreground: oklch(0.55 0.025 65);
-  --accent: oklch(0.93 0.03 85);
-  --accent-foreground: oklch(0.35 0.03 60);
+  --popover-foreground: oklch(0.33 0.03 300);
+  --primary: oklch(0.82 0.085 5);
+  --primary-foreground: oklch(0.32 0.07 300);
+  --secondary: oklch(0.965 0.026 232);
+  --secondary-foreground: oklch(0.35 0.04 250);
+  --muted: oklch(0.962 0.014 15);
+  --muted-foreground: oklch(0.52 0.028 300);
+  --accent: oklch(0.945 0.035 8);
+  --accent-foreground: oklch(0.35 0.04 300);
   --destructive: oklch(0.6 0.2 25);
   --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.9 0.025 85);
-  --input: oklch(0.9 0.025 85);
-  --ring: oklch(0.72 0.09 80);
+  --border: oklch(0.9 0.028 12);
+  --input: oklch(0.9 0.028 12);
+  --ring: oklch(0.72 0.11 8);
   --gold: oklch(0.74 0.1 80);
-  --gold-soft: oklch(0.86 0.06 85);
+  --gold-soft: oklch(0.88 0.05 85);
   --cream: oklch(0.965 0.02 85);
-  --pink: oklch(0.88 0.06 5);
-  --pink-soft: oklch(0.95 0.03 5);
-  --blue: oklch(0.87 0.05 235);
-  --blue-soft: oklch(0.95 0.025 235);
-  --gradient-gold: linear-gradient(135deg, oklch(0.82 0.08 85), oklch(0.68 0.1 75));
-  --gradient-soft: linear-gradient(180deg, oklch(1 0 0), oklch(0.97 0.018 85));
-  --shadow-soft: 0 20px 50px -20px oklch(0.6 0.06 75 / 0.35);
-  --chart-1: oklch(0.72 0.09 80); --chart-2: oklch(0.88 0.06 5); --chart-3: oklch(0.87 0.05 235); --chart-4: oklch(0.9 0.03 85); --chart-5: oklch(0.5 0.03 60);
-  --sidebar: oklch(1 0 0); --sidebar-foreground: oklch(0.33 0.025 60); --sidebar-primary: oklch(0.72 0.09 80); --sidebar-primary-foreground: oklch(1 0 0); --sidebar-accent: oklch(0.96 0.012 85); --sidebar-accent-foreground: oklch(0.33 0.025 60); --sidebar-border: oklch(0.9 0.025 85); --sidebar-ring: oklch(0.72 0.09 80);
+  --pink: oklch(0.85 0.085 5);
+  --pink-soft: oklch(0.95 0.038 8);
+  --pink-deep: oklch(0.56 0.145 8);
+  --blue: oklch(0.84 0.075 232);
+  --blue-soft: oklch(0.95 0.032 232);
+  --blue-deep: oklch(0.52 0.11 245);
+  --gradient-reveal: linear-gradient(120deg, oklch(0.88 0.075 8), oklch(0.86 0.07 232));
+  --gradient-reveal-ink: linear-gradient(120deg, oklch(0.58 0.15 8), oklch(0.53 0.12 245));
+  --gradient-blush: linear-gradient(180deg, oklch(0.995 0.008 10), oklch(0.962 0.04 8));
+  --gradient-powder: linear-gradient(180deg, oklch(0.995 0.008 232), oklch(0.958 0.038 232));
+  --gradient-soft: linear-gradient(180deg, oklch(1 0 0), oklch(0.97 0.028 12));
+  --gradient-gold: linear-gradient(135deg, oklch(0.86 0.06 85), oklch(0.72 0.1 78));
+  --shadow-soft: 0 20px 50px -20px oklch(0.6 0.07 320 / 0.32);
+  --chart-1: oklch(0.82 0.085 5); --chart-2: oklch(0.84 0.075 232); --chart-3: oklch(0.74 0.1 80); --chart-4: oklch(0.94 0.04 12); --chart-5: oklch(0.5 0.03 300);
+  --sidebar: oklch(1 0 0); --sidebar-foreground: oklch(0.33 0.03 300); --sidebar-primary: oklch(0.82 0.085 5); --sidebar-primary-foreground: oklch(0.32 0.07 300); --sidebar-accent: oklch(0.962 0.014 15); --sidebar-accent-foreground: oklch(0.33 0.03 300); --sidebar-border: oklch(0.9 0.028 12); --sidebar-ring: oklch(0.72 0.11 8);
 }
 
 @layer base {
@@ -129,15 +136,17 @@
 }
 
 body { font-family: var(--font-sans); }
-@utility bg-gold-gradient { background-image: var(--gradient-gold); }
+@utility bg-reveal-gradient { background-image: var(--gradient-reveal); }
+@utility bg-blush-gradient { background-image: var(--gradient-blush); }
+@utility bg-powder-gradient { background-image: var(--gradient-powder); }
 @utility bg-soft-gradient { background-image: var(--gradient-soft); }
 @utility shadow-soft { box-shadow: var(--shadow-soft); }
-@utility text-gold-gradient { background-image: var(--gradient-gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@utility text-reveal-gradient { background-image: var(--gradient-reveal-ink); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-14px) } }
 @keyframes drift { 0% { transform: translateY(105vh) rotate(0) ; opacity:0 } 10%{opacity:.9} 100% { transform: translateY(-15vh) rotate(25deg); opacity: 0 } }
 @keyframes twinkle { 0%,100% { opacity: .25; transform: scale(.8) } 50% { opacity: 1; transform: scale(1.1) } }
-@keyframes pulse-soft { 0%,100% { box-shadow: 0 0 0 0 oklch(0.74 0.1 80 / .45) } 50% { box-shadow: 0 0 0 14px oklch(0.74 0.1 80 / 0) } }
+@keyframes pulse-soft { 0%,100% { box-shadow: 0 0 0 0 oklch(0.8 0.09 12 / .5) } 50% { box-shadow: 0 0 0 14px oklch(0.8 0.09 12 / 0) } }
 @keyframes eq { 0%,100% { height: 30% } 50% { height: 100% } }
 @keyframes rise { from { opacity: 0; transform: translateY(30px) } to { opacity: 1; transform: none } }
 @utility animate-float { animation: float 6s ease-in-out infinite; }

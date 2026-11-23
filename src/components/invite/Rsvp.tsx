@@ -10,7 +10,8 @@ const schema = z.object({
   prediction: z.enum(["nino", "nina"]).nullable(),
 });
 
-const field = "w-full rounded-xl border border-input bg-card px-4 py-3 text-foreground outline-none transition focus:border-gold focus:ring-2 focus:ring-gold-soft";
+const field =
+  "w-full rounded-xl border border-input bg-card px-4 py-3 text-foreground outline-none transition focus:border-pink-deep focus:ring-2 focus:ring-pink-soft";
 
 export function Rsvp({ prediction, setPrediction }: { prediction: "nino" | "nina" | null; setPrediction: (p: "nino" | "nina") => void }) {
   const [name, setName] = useState("");
@@ -36,9 +37,9 @@ export function Rsvp({ prediction, setPrediction }: { prediction: "nino" | "nina
 
   if (done !== null)
     return (
-      <div className="animate-rise mx-auto max-w-md rounded-3xl border border-gold-soft bg-card p-10 text-center shadow-soft">
-        <div className="animate-float text-5xl">{done ? "🤍" : "🧸"}</div>
-        <p className="mt-4 font-script text-4xl text-gold">¡Gracias, {name.split(" ")[0]}!</p>
+      <div className="animate-rise mx-auto max-w-md rounded-3xl border border-pink-soft bg-card p-10 text-center shadow-soft">
+        <div className="animate-float text-5xl">{done ? "💗" : "🧸"}</div>
+        <p className="text-reveal-gradient mt-4 font-script text-4xl">¡Gracias, {name.split(" ")[0]}!</p>
         <p className="mt-3 text-muted-foreground">
           {done ? "Tu asistencia quedó confirmada. ¡Nos hace muy felices celebrar contigo!" : "Te extrañaremos, gracias por avisarnos y por tu cariño."}
         </p>
@@ -46,10 +47,12 @@ export function Rsvp({ prediction, setPrediction }: { prediction: "nino" | "nina
     );
 
   const choice = (active: boolean) =>
-    `flex-1 rounded-xl border px-4 py-3 text-sm uppercase tracking-widest transition ${active ? "border-gold bg-gold-gradient text-primary-foreground" : "border-input bg-card text-foreground hover:border-gold"}`;
+    `flex-1 rounded-xl border px-4 py-3 text-sm uppercase tracking-widest transition ${
+      active ? "border-pink-deep bg-reveal-gradient text-primary-foreground" : "border-input bg-card text-foreground hover:border-blue-deep"
+    }`;
 
   return (
-    <form onSubmit={submit} className="mx-auto max-w-md space-y-5 rounded-3xl border border-gold-soft/60 bg-card/80 p-6 shadow-soft backdrop-blur sm:p-8">
+    <form onSubmit={submit} className="mx-auto max-w-md space-y-5 rounded-3xl border border-blue-soft/70 bg-card/80 p-6 shadow-soft backdrop-blur sm:p-8">
       <div>
         <label className="mb-2 block text-xs uppercase tracking-[0.2em] text-muted-foreground">Nombre y apellido</label>
         <input className={field} value={name} onChange={(e) => setName(e.target.value)} maxLength={120} />
@@ -70,8 +73,8 @@ export function Rsvp({ prediction, setPrediction }: { prediction: "nino" | "nina
       <div>
         <label className="mb-2 block text-xs uppercase tracking-[0.2em] text-muted-foreground">Predicción: ¿niño o niña?</label>
         <div className="flex gap-3">
-          <button type="button" onClick={() => setPrediction("nino")} className={`flex-1 rounded-xl border px-4 py-3 text-sm transition ${prediction === "nino" ? "border-blue bg-blue-soft" : "border-input bg-card hover:border-blue"}`}>NIÑO 💙</button>
-          <button type="button" onClick={() => setPrediction("nina")} className={`flex-1 rounded-xl border px-4 py-3 text-sm transition ${prediction === "nina" ? "border-pink bg-pink-soft" : "border-input bg-card hover:border-pink"}`}>NIÑA 💗</button>
+          <button type="button" onClick={() => setPrediction("nino")} className={`flex-1 rounded-xl border px-4 py-3 text-sm transition ${prediction === "nino" ? "border-blue-deep bg-blue-soft text-blue-deep" : "border-input bg-card hover:border-blue-deep"}`}>NIÑO 💙</button>
+          <button type="button" onClick={() => setPrediction("nina")} className={`flex-1 rounded-xl border px-4 py-3 text-sm transition ${prediction === "nina" ? "border-pink-deep bg-pink-soft text-pink-deep" : "border-input bg-card hover:border-pink-deep"}`}>NIÑA 💗</button>
         </div>
       </div>
       <div>
@@ -79,7 +82,7 @@ export function Rsvp({ prediction, setPrediction }: { prediction: "nino" | "nina
         <textarea rows={3} className={field} value={message} onChange={(e) => setMessage(e.target.value)} maxLength={1000} />
       </div>
       {error && <p className="text-sm text-destructive">{error}</p>}
-      <button disabled={sending} className="w-full rounded-full bg-gold-gradient py-4 text-sm font-medium uppercase tracking-[0.3em] text-primary-foreground shadow-soft transition hover:scale-[1.02] disabled:opacity-60">
+      <button disabled={sending} className="w-full rounded-full bg-reveal-gradient py-4 text-sm font-medium uppercase tracking-[0.3em] text-primary-foreground shadow-soft transition hover:scale-[1.02] disabled:opacity-60">
         {sending ? "Enviando..." : "Confirmar asistencia"}
       </button>
     </form>

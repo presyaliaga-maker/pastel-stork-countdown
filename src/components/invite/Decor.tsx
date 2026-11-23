@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-const ITEMS = ["🎈", "⭐", "☁️", "🤍", "🧸", "✨", "🎈", "🤍", "⭐", "☁️"];
+const ITEMS = ["🎈", "💗", "☁️", "💙", "🧸", "✨", "🎈", "💙", "⭐", "☁️", "💗", "💙"];
 
 export function FloatingDecor({ dense = false }: { dense?: boolean }) {
   const items = dense ? [...ITEMS, ...ITEMS] : ITEMS;
@@ -14,7 +14,7 @@ export function FloatingDecor({ dense = false }: { dense?: boolean }) {
             left: `${(i * 37) % 100}%`,
             animationDuration: `${18 + ((i * 7) % 14)}s`,
             animationDelay: `${(i * 2.3) % 18}s`,
-            filter: "saturate(0.5)",
+            filter: "saturate(0.7)",
           }}
         >
           {e}
@@ -50,10 +50,10 @@ export function Reveal({ children, className = "", delay = 0 }: { children: Reac
 
 export function Divider() {
   return (
-    <div className="mx-auto my-6 flex items-center justify-center gap-3 text-gold">
-      <span className="h-px w-12 bg-gold-soft" />
+    <div className="mx-auto my-6 flex items-center justify-center gap-3 text-pink-deep">
+      <span className="h-px w-12 bg-pink-soft" />
       <span className="animate-twinkle">✦</span>
-      <span className="h-px w-12 bg-gold-soft" />
+      <span className="h-px w-12 bg-blue-soft" />
     </div>
   );
 }
@@ -61,7 +61,7 @@ export function Divider() {
 export function SectionTitle({ kicker, title }: { kicker: string; title: string }) {
   return (
     <div className="text-center">
-      <p className="font-script text-3xl text-gold sm:text-4xl">{kicker}</p>
+      <p className="text-reveal-gradient font-script text-3xl sm:text-4xl">{kicker}</p>
       <h2 className="mt-1 font-display text-3xl font-medium tracking-wide text-foreground sm:text-5xl">{title}</h2>
       <Divider />
     </div>

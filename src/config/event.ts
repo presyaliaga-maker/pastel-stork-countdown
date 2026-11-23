@@ -1,6 +1,8 @@
 // ✏️ Edita aquí todos los textos, fechas, horarios y enlaces de la invitación.
 export const EVENT = {
   parents: "Karolhay & Julián",
+  babyLine: "Quiero que estés aquí para conocer quién soy", // la dice la voz de bebé al inicio
+  openHint: "Toca el sobre para abrirlo",
   dateISO: "2027-01-09T15:00:00-05:00",
   dateLabel: "Sábado, 9 de enero de 2027",
   timeLabel: "3:00 p. m.",
