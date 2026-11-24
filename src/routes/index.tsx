@@ -6,15 +6,25 @@ import { MusicPlayer, type MusicHandle } from "@/components/invite/MusicPlayer";
 import { Countdown } from "@/components/invite/Countdown";
 import { Rsvp } from "@/components/invite/Rsvp";
 import { FloatingDecor, Reveal, SectionTitle, Divider } from "@/components/invite/Decor";
-import dressImg from "@/assets/dress-code-white.jpg";
+import { Button } from "@/components/ui/button";
+import { Copy, Check, Heart } from "lucide-react";
+import scene0 from "@/assets/celebration-0.webp.asset.json";
+import scene1 from "@/assets/celebration-1.webp.asset.json";
+import scene2 from "@/assets/celebration-2.webp.asset.json";
+import scene3 from "@/assets/celebration-3.webp.asset.json";
+import scene4 from "@/assets/celebration-4.webp.asset.json";
+import scene5 from "@/assets/celebration-5.webp.asset.json";
+import outfit0 from "@/assets/white-outfit-0.webp.asset.json";
+import outfit1 from "@/assets/white-outfit-1.webp.asset.json";
+import outfit2 from "@/assets/white-outfit-2.webp.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "¡Un pequeño milagro está en camino! · Karolhay & Julián" },
-      { name: "description", content: "Revelación de género y baby shower de Karolhay & Julián. Confirma tu asistencia." },
+      { title: "¡Un pequeño milagro está en camino! · Carla y Julián" },
+      { name: "description", content: "Revelación de género y baby shower de Carla y Julián. Confirma tu asistencia." },
       { property: "og:title", content: "¡Un pequeño milagro está en camino!" },
-      { property: "og:description", content: "Revelación de género y baby shower de Karolhay & Julián." },
+      { property: "og:description", content: "Revelación de género y baby shower de Carla y Julián." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -22,7 +32,10 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const MARQUEE = ["¿Niño o niña?", "9 de enero de 2027", "Baby Shower", "Revelación de género", EVENT.parents];
+const SCENES = [scene0, scene1, scene2, scene3, scene4, scene5];
+const OUTFITS = [outfit0, outfit1, outfit2];
+
+const MARQUEE = ["¿Niño o niña?", "9 de enero de 2027", "Bienvenidos", "Revelación de género", EVENT.parents];
 
 function Marquee() {
   const row = [...MARQUEE, ...MARQUEE];
@@ -42,9 +55,11 @@ function Marquee() {
 function Index() {
   const [opened, setOpened] = useState(false);
   const [prediction, setPrediction] = useState<"nino" | "nina" | null>(null);
+  const [message, setMessage] = useState("");
+  const [copied, setCopied] = useState(false);
   const music = useRef<MusicHandle>(null);
   const mapsQuery = encodeURIComponent(`${EVENT.venue}, ${EVENT.address}`);
-  const waText = encodeURIComponent(`¡Hola ${EVENT.parents}! Recibí la invitación al baby shower 🤍`);
+  const waText = encodeURIComponent(`¡Hola ${EVENT.parents}! Recibí la invitación a la revelación de género 🤍`);
 
   const open = () => {
     music.current?.start();
@@ -66,15 +81,13 @@ function Index() {
           {/* Presentación */}
           <section className="relative z-10 flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-blush-gradient px-6 py-20 text-center">
             {/* manchas de color de fondo */}
-            <div aria-hidden className="animate-float absolute -left-24 top-16 h-72 w-72 rounded-full bg-pink-soft opacity-70 blur-3xl" />
-            <div aria-hidden className="animate-float absolute -right-24 bottom-24 h-80 w-80 rounded-full bg-blue-soft opacity-70 blur-3xl" style={{ animationDelay: "2s" }} />
             <span aria-hidden className="animate-sway absolute left-[8%] top-[18%] text-4xl sm:text-5xl">🎈</span>
             <span aria-hidden className="animate-sway absolute right-[10%] top-[24%] text-4xl sm:text-5xl" style={{ animationDelay: "1.4s" }}>☁️</span>
             <span aria-hidden className="animate-twinkle absolute bottom-[20%] left-[14%] text-3xl">✨</span>
             <span aria-hidden className="animate-twinkle absolute bottom-[28%] right-[16%] text-3xl" style={{ animationDelay: ".8s" }}>⭐</span>
 
             <p className="animate-rise rounded-full border border-pink-soft bg-card/70 px-5 py-2 text-[10px] uppercase tracking-[0.35em] text-pink-deep shadow-soft backdrop-blur sm:text-xs">
-              Revelación de género · Baby Shower
+              Revelación de género
             </p>
 
             <p className="text-reveal-gradient animate-rise mt-8 font-script text-5xl leading-none sm:text-7xl" style={{ animationDelay: ".15s" }}>
@@ -125,136 +138,81 @@ function Index() {
           <section id="cuenta" className="relative z-10 scroll-mt-10 px-6 py-24">
             <Reveal>
               <SectionTitle kicker="Falta muy poco" title="Cuenta regresiva" />
+              <p className="mb-8 text-center font-display text-xl text-foreground">{EVENT.dateLabel} · {EVENT.timeLabel}</p>
               <Countdown />
             </Reveal>
           </section>
 
-          {/* Cronograma en zigzag */}
-          <section className="relative z-10 bg-powder-gradient px-6 py-24">
-            <Reveal><SectionTitle kicker="Nuestro día" title="Cronograma" /></Reveal>
-            <ol className="relative mx-auto max-w-3xl">
-              <span aria-hidden className="absolute left-5 top-0 h-full w-px bg-blue-soft sm:left-1/2" />
-              {EVENT.schedule.map((s, i) => {
-                const left = i % 2 === 0;
-                return (
-                  <Reveal key={s.title} delay={i * 90}>
-                    <li className={`relative mb-10 pl-16 sm:w-1/2 sm:pl-0 ${left ? "sm:pr-14 sm:text-right" : "sm:ml-auto sm:pl-14"}`}>
-                      <span
-                        className={`absolute left-5 top-0 flex h-11 w-11 -translate-x-1/2 items-center justify-center rounded-full border bg-card text-lg shadow-soft sm:left-auto ${
-                          left ? "border-pink-soft sm:right-0 sm:translate-x-1/2" : "border-blue-soft sm:left-0 sm:-translate-x-1/2"
-                        }`}
-                      >
-                        {s.icon}
-                      </span>
-                      <p className={`text-xs uppercase tracking-[0.25em] ${left ? "text-pink-deep" : "text-blue-deep"}`}>{s.time}</p>
-                      <p className="font-display text-xl text-foreground sm:text-2xl">{s.title}</p>
-                    </li>
+          {/* Cronograma ilustrado */}
+          <section className="relative z-10 border-y border-border/50 bg-background px-6 py-20">
+            <Reveal><SectionTitle kicker="Nuestro día" title="Cronograma" />
+              <p className="mb-12 text-center font-display text-2xl text-foreground">{EVENT.welcomeTitle}</p>
+            </Reveal>
+            <ol className="mx-auto grid max-w-5xl gap-x-12 gap-y-14 md:grid-cols-2">
+              {EVENT.schedule.map((item, i) => (
+                <li key={item.title}>
+                  <Reveal delay={i * 70} className="flex items-start gap-4 sm:gap-6">
+                    <img src={SCENES[i]?.url} alt={item.title} className="h-40 w-28 shrink-0 object-contain sm:h-48 sm:w-40" loading="lazy" />
+                    <div className="pt-5">
+                      <p className={`mb-2 text-xs font-medium ${i % 2 ? "text-blue-deep" : "text-pink-deep"}`}>{String(i + 1).padStart(2, "0")}</p>
+                      <h3 className="font-display text-2xl leading-tight text-foreground">{item.title}</h3>
+                      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+                    </div>
                   </Reveal>
-                );
-              })}
+                </li>
+              ))}
             </ol>
           </section>
 
           {/* Dress code */}
-          <section className="relative z-10 overflow-hidden px-6 py-24">
-            <div aria-hidden className="animate-float absolute -right-20 top-10 h-64 w-64 rounded-full bg-pink-soft opacity-60 blur-3xl" />
-            <Reveal className="mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-2">
-              <div className="relative mx-auto w-full max-w-sm -rotate-3 transition duration-500 hover:rotate-0">
-                <div className="rounded-[1.5rem] border border-pink-soft bg-card p-3 pb-10 shadow-soft">
-                  <img src={dressImg} alt="Inspiración de vestimenta blanca" width={1024} height={1280} loading="lazy" className="w-full rounded-[1rem] object-cover" />
-                  <p className="text-reveal-gradient mt-3 text-center font-script text-3xl">blanco total</p>
-                </div>
-                <span className="animate-spin-slow absolute -right-6 -top-6 flex h-20 w-20 items-center justify-center rounded-full bg-reveal-gradient text-center text-[9px] font-semibold uppercase tracking-[0.2em] text-primary-foreground shadow-soft">
-                  dress code
-                </span>
-              </div>
-              <div className="text-center md:text-left">
-                <p className="text-reveal-gradient font-script text-4xl sm:text-5xl">Dress code</p>
-                <h2 className="mt-2 font-display text-4xl font-medium tracking-wide text-foreground sm:text-6xl">
-                  EL DRESS CODE
-                  <br />
-                  ES <span className="text-reveal-gradient">BLANCO</span>
-                </h2>
-                <p className="mt-5 text-lg font-light text-muted-foreground">Queremos que todos formen parte de esta celebración vistiendo de blanco.</p>
-                <p className="mt-6 text-3xl">🤍 💗 💙</p>
+          <section className="relative z-10 px-6 py-20 text-center">
+            <Reveal>
+              <SectionTitle kicker="Dress code" title="El dress code es blanco" />
+              <p className="mx-auto max-w-xl text-muted-foreground">Queremos que todos formen parte de esta celebración vistiendo de blanco.</p>
+              <div className="mx-auto mt-10 grid max-w-4xl grid-cols-3 gap-3 sm:gap-8">
+                {OUTFITS.map((image, i) => (
+                  <figure key={image.asset_id}>
+                    <img src={image.url} alt={EVENT.outfitStyles[i]} className="aspect-[408/1285] w-full object-contain" loading="lazy" />
+                    <figcaption className="mt-4 font-display text-base text-foreground sm:text-xl">{EVENT.outfitStyles[i]}</figcaption>
+                  </figure>
+                ))}
               </div>
             </Reveal>
           </section>
 
           <Marquee />
 
-          {/* Juegos */}
-          <section className="relative z-10 bg-blush-gradient px-6 py-24">
-            <Reveal><SectionTitle kicker="Diversión" title="¡A jugar!" /></Reveal>
-            <div className="mx-auto grid max-w-4xl gap-5 sm:grid-cols-2">
-              {EVENT.games.map((g, i) => (
-                <Reveal key={g.title} delay={i * 100}>
-                  <div
-                    className={`group h-full rounded-3xl border bg-card p-6 text-center shadow-soft transition duration-500 hover:-translate-y-2 hover:rotate-1 ${
-                      i % 2 ? "border-blue-soft" : "border-pink-soft"
-                    }`}
-                  >
-                    <div className="text-4xl transition duration-500 group-hover:scale-125 group-hover:-rotate-12">{g.icon}</div>
-                    <h3 className="mt-3 font-display text-2xl text-foreground">{g.title}</h3>
-                    <p className="mt-2 text-sm text-muted-foreground">{g.text}</p>
-                    {g.predict && (
-                      <div className="mt-5 flex gap-3">
-                        <button
-                          onClick={() => setPrediction("nino")}
-                          className={`flex-1 rounded-full border py-2 text-sm transition ${
-                            prediction === "nino" ? "scale-105 border-blue-deep bg-blue-soft text-blue-deep" : "border-input hover:border-blue-deep"
-                          }`}
-                        >
-                          NIÑO 💙
-                        </button>
-                        <button
-                          onClick={() => setPrediction("nina")}
-                          className={`flex-1 rounded-full border py-2 text-sm transition ${
-                            prediction === "nina" ? "scale-105 border-pink-deep bg-pink-soft text-pink-deep" : "border-input hover:border-pink-deep"
-                          }`}
-                        >
-                          NIÑA 💗
-                        </button>
-                      </div>
-                    )}
-                    {g.predict && prediction && <p className="text-reveal-gradient animate-rise mt-3 font-script text-2xl">¡Predicción guardada en tu RSVP!</p>}
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+          {/* Deseos y predicción */}
+          <section className="relative z-10 bg-powder-gradient px-6 py-20">
+            <Reveal>
+              <SectionTitle kicker="Con mucho cariño" title={EVENT.wishesTitle} />
+              <p className="mx-auto max-w-xl text-center text-muted-foreground">{EVENT.wishesText}</p>
+              <div className="mx-auto mt-8 max-w-xl">
+                <label htmlFor="parents-message" className="mb-3 block font-display text-xl text-foreground">{EVENT.wishesLabel}</label>
+                <textarea id="parents-message" value={message} onChange={(e) => setMessage(e.target.value)} maxLength={1000} rows={4} className="w-full rounded-lg border border-input bg-card p-4 text-foreground outline-none focus:ring-2 focus:ring-blue-soft" />
+              </div>
+              <h3 className="mt-12 text-center font-display text-3xl text-foreground">{EVENT.predictionTitle}</h3>
+              <div className="mx-auto mt-6 flex max-w-sm gap-4">
+                <Button variant="outline" onClick={() => setPrediction("nino")} aria-pressed={prediction === "nino"} className={`h-12 flex-1 ${prediction === "nino" ? "border-blue-deep bg-blue-soft text-blue-deep" : "border-blue-soft"}`}>NIÑO 💙</Button>
+                <Button variant="outline" onClick={() => setPrediction("nina")} aria-pressed={prediction === "nina"} className={`h-12 flex-1 ${prediction === "nina" ? "border-pink-deep bg-pink-soft text-pink-deep" : "border-pink-soft"}`}>NIÑA 💗</Button>
+              </div>
+            </Reveal>
           </section>
 
-          {/* Regalos */}
-          <section className="relative z-10 px-6 py-24">
+          {/* Primera propina */}
+          <section className="relative z-10 px-6 py-20 text-center">
             <Reveal>
-              <SectionTitle kicker="Con cariño" title="Un regalito lleno de amor" />
-              <p className="mx-auto max-w-xl text-center font-light text-muted-foreground">
-                Tu compañía es nuestro mejor regalo, pero si deseas tener un detalle con nuestro bebé, aquí te dejamos algunas sugerencias.
-              </p>
-              <div className="mx-auto mt-10 grid max-w-2xl gap-4 sm:grid-cols-2">
-                {EVENT.gifts.map((g, i) => (
-                  <div
-                    key={g.label}
-                    className={`rounded-3xl border bg-card p-6 text-center shadow-soft transition duration-500 hover:-translate-y-2 ${i % 2 ? "-rotate-1 border-blue-soft hover:rotate-0" : "rotate-1 border-pink-soft hover:rotate-0"}`}
-                  >
-                    <div className="text-3xl">🎁</div>
-                    <p className="mt-2 font-display text-xl text-foreground">{g.label}</p>
-                    {g.href ? (
-                      <a
-                        href={g.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className={`mt-3 inline-block text-sm uppercase tracking-widest underline-offset-4 hover:underline ${
-                          i % 2 ? "text-blue-deep" : "text-pink-deep"
-                        }`}
-                      >
-                        {g.detail}
-                      </a>
-                    ) : (
-                      <p className="mt-2 text-sm text-muted-foreground">{g.detail}</p>
-                    )}
-                  </div>
-                ))}
+              <SectionTitle kicker="Con amor" title="Un regalito lleno de amor" />
+              <p className="mx-auto max-w-xl leading-relaxed text-muted-foreground">{EVENT.tipText}</p>
+              <div className="mx-auto mt-10 max-w-sm border-y border-border py-8">
+                <Heart className="mx-auto size-7 text-pink-deep" />
+                <h3 className="mt-4 font-script text-4xl text-foreground">{EVENT.tipTitle}</h3>
+                <p className="mt-5 text-sm font-medium text-blue-deep">Yape</p>
+                <p className="mt-2 font-display text-3xl text-foreground">{EVENT.yapeNumber}</p>
+                <Button variant="outline" className="mt-5" onClick={async () => {
+                  try { await navigator.clipboard.writeText(EVENT.yapeNumber); setCopied(true); window.setTimeout(() => setCopied(false), 2500); }
+                  catch { setCopied(false); }
+                }}>{copied ? <Check /> : <Copy />}{copied ? "Número copiado" : "Copiar número"}</Button>
               </div>
             </Reveal>
           </section>
@@ -263,7 +221,7 @@ function Index() {
           <section id="rsvp" className="relative z-10 bg-powder-gradient px-6 py-24">
             <Reveal>
               <SectionTitle kicker="Te esperamos" title="Confirma tu asistencia" />
-              <Rsvp prediction={prediction} setPrediction={setPrediction} />
+              <Rsvp prediction={prediction} setPrediction={setPrediction} message={message} />
             </Reveal>
           </section>
 
@@ -285,7 +243,6 @@ function Index() {
 
           {/* Cierre */}
           <section className="relative z-10 overflow-hidden bg-blush-gradient px-6 py-28 text-center">
-            <div aria-hidden className="animate-float absolute -left-20 bottom-0 h-72 w-72 rounded-full bg-blue-soft opacity-60 blur-3xl" />
             {["💗", "⭐", "✨", "💙", "⭐"].map((e, i) => (
               <span key={i} className="animate-twinkle absolute text-2xl" style={{ left: `${10 + i * 20}%`, top: `${15 + (i % 2) * 60}%`, animationDelay: `${i * 0.5}s` }}>{e}</span>
             ))}

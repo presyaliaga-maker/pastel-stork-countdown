@@ -31,4 +31,5 @@ use the editor.
 
 - All invitation copy, dates, schedule, links and music video ID live in src/config/event.ts so content edits never touch components.
 - RSVPs are inserted anonymously into public.rsvps (insert-only RLS); guests can never read responses.
-- The baby voice line uses the browser's own speech synthesis instead of an audio file, because no audio generation is available; the same line is always shown as text so the message survives blocked audio.
+- Envelope opening uses a browser Web Audio chime, triggered only by the envelope click, to provide an original sound without an external audio dependency.
+- The separate parents-message field shares state with RSVP and is saved in its existing message column; guests cannot read other responses.

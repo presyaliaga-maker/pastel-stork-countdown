@@ -81,9 +81,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Baby Shower & Revelación · Karolhay & Julián" },
-      { name: "description", content: "Invitación a la revelación de género y baby shower de Karolhay & Julián." },
-      { property: "og:title", content: "Baby Shower & Revelación · Karolhay & Julián" },
+      { title: "Baby Shower & Revelación · Carla y Julián" },
+      { name: "description", content: "Invitación a la revelación de género y baby shower de Carla y Julián." },
+      { property: "og:title", content: "Baby Shower & Revelación · Carla y Julián" },
       { property: "og:description", content: "Invitación a la revelación de género y baby shower." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
