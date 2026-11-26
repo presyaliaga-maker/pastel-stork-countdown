@@ -17,12 +17,14 @@ export function Envelope({ onOpen }: { onOpen: () => void }) {
   const fading = `transition-opacity duration-700 ${open ? "opacity-0" : "opacity-100"}`;
 
   return (
-    <div className="bg-balanced relative z-10 flex min-h-[100svh] flex-col items-center justify-center px-6 py-10 text-center">
+    <div className="invitation-entry relative z-10 flex min-h-[100svh] flex-col items-center justify-center px-6 py-12 text-center">
+      <div className="entry-rule" aria-hidden="true" />
+      <p className={`${fading} mb-7 font-display text-2xl text-foreground sm:text-3xl`}>{EVENT.parents}</p>
       <div className={fading}>
-        <span className="mx-auto flex size-12 items-center justify-center rounded-full border border-pink-soft bg-card text-pink-deep shadow-soft">
+        <span className="mx-auto flex size-10 items-center justify-center text-blue-deep">
           <Baby className="size-6" strokeWidth={1.5} />
         </span>
-        <p className="animate-rise mt-6 max-w-2xl font-display text-4xl italic leading-tight text-foreground sm:text-5xl">
+        <p className="animate-rise mt-4 max-w-xl font-display text-4xl leading-tight text-foreground sm:text-5xl">
           {EVENT.openingText}
         </p>
       </div>
@@ -33,7 +35,7 @@ export function Envelope({ onOpen }: { onOpen: () => void }) {
         onClick={handle}
         disabled={open}
         aria-label="Abrir la invitación"
-        className={`envelope group relative mt-14 h-52 w-full max-w-80 p-0 hover:bg-transparent sm:h-60 sm:max-w-96 ${open ? "env-open" : "animate-float"}`}
+        className={`envelope stationery-envelope group relative mt-10 h-52 w-full max-w-80 p-0 hover:bg-transparent sm:h-60 sm:max-w-96 ${open ? "env-open" : "animate-float"}`}
       >
         <div className="env-letter absolute inset-x-4 top-3 z-[1] flex h-[88%] flex-col items-center justify-center rounded-md border border-pink-soft bg-card p-4 shadow-soft">
           <Baby className="size-7 text-blue-deep" strokeWidth={1.4} />
@@ -44,19 +46,19 @@ export function Envelope({ onOpen }: { onOpen: () => void }) {
         <div className="absolute inset-0 z-[2] rounded-lg border border-blue-soft transition duration-500 group-hover:border-pink-deep" style={{ clipPath: "polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)" }} />
         <div className="env-flap env-flap-left absolute left-0 top-0 z-[3] h-[60%] w-1/2 border-l border-t border-pink-soft bg-pink-soft" />
         <div className="env-flap env-flap-right absolute right-0 top-0 z-[3] h-[60%] w-1/2 border-r border-t border-blue-soft bg-blue-soft" />
-        <div className="env-seal absolute left-1/2 top-[48%] z-[4] -ml-8 -mt-8 flex h-16 w-16 items-center justify-center rounded-full bg-reveal-gradient text-primary-foreground shadow-soft transition duration-500 group-hover:scale-110">
-          <Heart className="size-7 fill-current" strokeWidth={1.4} />
+        <div className="env-seal absolute left-1/2 top-[48%] z-[4] -ml-8 -mt-8 flex h-16 w-16 items-center justify-center rounded-full border-4 border-card bg-card text-foreground shadow-soft transition duration-500 group-hover:scale-110">
+          <Heart className="size-7 text-pink-deep" strokeWidth={1.2} />
         </div>
       </Button>
 
       <div className={fading}>
-        <p className="animate-float mt-9 text-sm font-semibold uppercase tracking-[0.18em] text-foreground" style={{ animationDelay: "1.2s" }}>
+        <p className="mt-9 text-sm font-medium uppercase tracking-[0.18em] text-foreground">
           {EVENT.openHint}
         </p>
         <div className="mx-auto mt-4 flex items-center justify-center gap-2">
-          <span className="h-1.5 w-8 rounded-full bg-pink" />
-          <Heart className="size-4 text-foreground" />
-          <span className="h-1.5 w-8 rounded-full bg-blue" />
+          <span className="h-px w-12 bg-pink" />
+          <Heart className="size-3 text-blue-deep" />
+          <span className="h-px w-12 bg-blue" />
         </div>
       </div>
     </div>

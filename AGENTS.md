@@ -31,5 +31,6 @@ use the editor.
 
 - All invitation copy, dates, schedule, links and music video ID live in src/config/event.ts so content edits never touch components.
 - RSVPs are inserted anonymously into public.rsvps (insert-only RLS); guests can never read responses.
-- Envelope opening uses a browser Web Audio chime, triggered only by the envelope click, to provide an original sound without an external audio dependency.
+- Envelope opening uses a browser Web Audio paper rustle triggered only by the envelope click, avoiding an external audio dependency.
+- Invitation stationery styling is scoped through invitation-entry and invitation-page classes in global CSS; shared controls stay reusable outside the invitation.
 - The separate parents-message field shares state with RSVP and is saved in its existing message column; guests cannot read other responses.

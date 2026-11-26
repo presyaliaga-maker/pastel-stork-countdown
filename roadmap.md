@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Crear otra composición de papelería elegante, conservando datos, carruseles y apertura dividida.
+
 - [x] Paleta rosa pastel + azul pastel (revelación de género)
 - [x] Retirar la barra y voz inicial del bebé.
 - [x] El sobre completo es lo que se toca para abrir la invitación (sin botón aparte)

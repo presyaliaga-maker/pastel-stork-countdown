@@ -1,24 +1,23 @@
 import { useEffect, useRef } from "react";
+import { Cloud, Heart, Sparkles, Star } from "lucide-react";
 
-const ITEMS = ["🎈", "💗", "☁️", "💙", "🧸", "✨", "🎈", "💙", "⭐", "☁️", "💗", "💙"];
+const ITEMS = [Heart, Cloud, Star, Sparkles, Heart, Cloud];
 
 export function FloatingDecor({ dense = false }: { dense?: boolean }) {
   const items = dense ? [...ITEMS, ...ITEMS] : ITEMS;
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      {items.map((e, i) => (
-        <span
+      {items.map((DecorIcon, i) => (
+        <DecorIcon
           key={i}
-          className="drift absolute text-2xl opacity-0 sm:text-3xl"
+          className={`drift absolute size-5 opacity-0 ${i % 2 ? "text-blue" : "text-pink"}`}
+          strokeWidth={1}
           style={{
             left: `${(i * 37) % 100}%`,
             animationDuration: `${18 + ((i * 7) % 14)}s`,
             animationDelay: `${(i * 2.3) % 18}s`,
-            filter: "saturate(0.7)",
           }}
-        >
-          {e}
-        </span>
+        />
       ))}
     </div>
   );
@@ -61,8 +60,8 @@ export function Divider() {
 export function SectionTitle({ kicker, title }: { kicker: string; title: string }) {
   return (
     <div className="text-center">
-      <p className="text-reveal-gradient font-script text-3xl sm:text-4xl">{kicker}</p>
-      <h2 className="mt-1 font-display text-3xl font-medium tracking-wide text-foreground sm:text-5xl">{title}</h2>
+      <p className="text-muted-foreground text-[10px] font-medium uppercase tracking-[0.22em]">{kicker}</p>
+      <h2 className="mt-3 font-display text-4xl font-medium text-foreground sm:text-5xl">{title}</h2>
       <Divider />
     </div>
   );

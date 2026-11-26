@@ -33,7 +33,7 @@ export function ImageCarousel({
 
   return (
     <figure
-      className={`rounded-[2rem] border border-border/70 bg-card p-4 shadow-soft ${className}`}
+      className={`gallery-frame border border-border/70 bg-card p-3 ${className}`}
       aria-label={label}
       aria-roledescription="carrusel"
       onMouseEnter={() => setPaused(true)}
@@ -41,7 +41,7 @@ export function ImageCarousel({
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
     >
-      <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-[1.4rem] bg-background">
+      <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-t-[10rem] bg-background">
         <img
           key={current.src}
           src={current.src}
@@ -56,13 +56,14 @@ export function ImageCarousel({
         </Button>
         <div className="flex items-center gap-2" aria-label={`Imagen ${active + 1} de ${images.length}`}>
           {images.map((image, index) => (
-            <button
+            <Button
               key={image.src}
               type="button"
               aria-label={`Ver imagen ${index + 1}: ${image.alt}`}
               aria-current={index === active ? "true" : undefined}
               onClick={() => setActive(index)}
-              className={`h-2 rounded-full transition-all duration-300 ${
+              variant="ghost"
+              className={`h-2 min-w-0 rounded-full p-0 transition-all duration-300 ${
                 index === active
                   ? "w-6 bg-reveal-gradient"
                   : `w-2 ${index % 2 ? "bg-blue" : "bg-pink"} hover:scale-125`
