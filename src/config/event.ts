@@ -1,13 +1,13 @@
 // ✏️ Edita aquí todos los textos, fechas, horarios y enlaces de la invitación.
 export const EVENT = {
-  parents: "Carla y Julián",
+  parents: "Karolhay y Julián",
   openingText: "Una pequeña personita está por cambiar nuestras vidas...",
   openHint: "Toca el sobre para abrirlo",
   envelopeTitle: "Revelación de género",
   welcomeTitle: "¡Bienvenidos a nuestra celebración! 💗💙",
   wishesTitle: "Unas palabras para los papitos",
   wishesText: "Un consejo, un deseo o unas palabras de cariño para esta nueva aventura como papás primerizos.",
-  wishesLabel: "Tu mensaje para Carla y Julián",
+  wishesLabel: "Tu mensaje para Karolhay y Julián",
   predictionTitle: "¿Será niño o niña?",
   tipTitle: "Dame mi primera propina",
   tipText: "Tu compañía es nuestro mejor regalo. Pero si deseas tener un detalle con nuestro bebé, aquí te dejamos una sugerencia con mucho cariño.",

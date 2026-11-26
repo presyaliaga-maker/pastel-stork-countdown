@@ -9,4 +9,7 @@
 - [x] Actualizar nombres, hora, cuenta regresiva y cronograma ilustrado.
 - [x] Añadir ejemplos de vestimenta, mensaje separado y primera propina por Yape.
 - [x] Verificar la invitación y el guardado de mensajes con la asistencia.
+- [x] Recuperar una composición delicada con carruseles e iconos personalizados, sin cambiar la información confirmada.
+- [x] Corregir el nombre a Karolhay y equilibrar blanco 40 %, rosa pastel 30 % y azul pastel 30 %.
+- [x] Abrir el sobre en dos partes con sonido de papel y comprobar la experiencia completa.
 - [ ] Datos pendientes del usuario: salón y dirección.
