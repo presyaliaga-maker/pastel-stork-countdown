@@ -33,4 +33,6 @@ use the editor.
 - RSVPs are inserted anonymously into public.rsvps (insert-only RLS); guests can never read responses.
 - Envelope opening uses a browser Web Audio paper rustle triggered only by the envelope click, avoiding an external audio dependency.
 - Invitation stationery styling is scoped through invitation-entry and invitation-page classes in global CSS; shared controls stay reusable outside the invitation.
-- The separate parents-message field shares state with RSVP and is saved in its existing message column; guests cannot read other responses.
+- New public wishes use a separate guest_wishes table and independent form; never read or expose existing private RSVP messages.
+- Calendar links and ICS generation derive event timing from EVENT so every calendar uses the same confirmed date.
+- Public wishes load through a public server function and TanStack Query; use publishable credentials and RLS, never privileged reads.

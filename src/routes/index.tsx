@@ -26,19 +26,19 @@ import { MusicPlayer, type MusicHandle } from "@/components/invite/MusicPlayer";
 import { Countdown } from "@/components/invite/Countdown";
 import { Rsvp } from "@/components/invite/Rsvp";
 import { ImageCarousel } from "@/components/invite/ImageCarousel";
+import { CalendarReminder } from "@/components/invite/CalendarReminder";
+import { ParentsNames } from "@/components/invite/ParentsNames";
+import { Wishes } from "@/components/invite/Wishes";
+import { wishesQuery } from "@/lib/wishes-query";
 import { FloatingDecor, Reveal, SectionTitle, Divider } from "@/components/invite/Decor";
 import { Button } from "@/components/ui/button";
-import scene0 from "@/assets/celebration-0.webp.asset.json";
-import scene1 from "@/assets/celebration-1.webp.asset.json";
-import scene2 from "@/assets/celebration-2.webp.asset.json";
-import scene3 from "@/assets/celebration-3.webp.asset.json";
-import scene4 from "@/assets/celebration-4.webp.asset.json";
-import scene5 from "@/assets/celebration-5.webp.asset.json";
+import yapeLogo from "@/assets/yape-logo.png.asset.json";
 import outfit0 from "@/assets/white-outfit-0.webp.asset.json";
 import outfit1 from "@/assets/white-outfit-1.webp.asset.json";
 import outfit2 from "@/assets/white-outfit-2.webp.asset.json";
 
 export const Route = createFileRoute("/")({
+  loader: async ({ context }) => { await context.queryClient.ensureQueryData(wishesQuery()); },
   head: () => ({
     meta: [
       { title: `¡Un pequeño milagro está en camino! · ${EVENT.parents}` },
@@ -52,7 +52,6 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const SCENES = [scene0, scene1, scene2, scene3, scene4, scene5];
 const OUTFITS = [outfit0, outfit1, outfit2];
 const MARQUEE = ["¿Niño o niña?", "9 de enero de 2027", "Bienvenidos", "Revelación de género", EVENT.parents];
 const SCHEDULE_ICONS = [UsersRound, Heart, Clapperboard, Sparkles, Gift, Utensils];
@@ -74,7 +73,7 @@ function Marquee() {
       <div className="animate-marquee flex w-max items-center gap-8 whitespace-nowrap pr-8">
         {[...row, ...row].map((text, index) => (
           <span key={index} className="flex items-center gap-8 text-xs font-medium uppercase tracking-[0.3em] text-primary-foreground sm:text-sm">
-            {text} <Sparkles className="size-4" strokeWidth={1.4} />
+            {text === EVENT.parents ? <ParentsNames /> : text} <Sparkles className="size-4" strokeWidth={1.4} />
           </span>
         ))}
       </div>
@@ -85,7 +84,6 @@ function Marquee() {
 function Index() {
   const [opened, setOpened] = useState(false);
   const [prediction, setPrediction] = useState<"nino" | "nina" | null>(null);
-  const [message, setMessage] = useState("");
   const [copied, setCopied] = useState(false);
   const music = useRef<MusicHandle>(null);
   const mapsQuery = encodeURIComponent(`${EVENT.venue}, ${EVENT.address}`);
@@ -124,7 +122,7 @@ function Index() {
               <Baby className="size-4" strokeWidth={1.5} /> Revelación de género
             </p>
             <p className="text-reveal-gradient animate-rise mt-8 font-script text-5xl leading-none sm:text-7xl" style={{ animationDelay: ".15s" }}>
-              {EVENT.parents}
+              <ParentsNames />
             </p>
             <h1 className="animate-rise mt-6 max-w-4xl font-display text-5xl font-medium leading-[1.05] text-foreground sm:text-8xl" style={{ animationDelay: ".3s" }}>
               ¡Un pequeño <em className="text-reveal-gradient font-script not-italic">milagro</em><br />está en camino!
@@ -145,7 +143,7 @@ function Index() {
                     <IconBadge icon={icon} tone={tone} className="size-10" />
                     <p className={`text-[10px] uppercase tracking-[0.25em] ${tone === "pink" ? "text-pink-deep" : "text-blue-deep"}`}>{label}</p>
                   </div>
-                  <p className="mt-3 font-display text-lg leading-tight text-foreground">{value}</p>
+                  <p className={`mt-3 font-display leading-tight ${label === "Lugar" ? "text-lg text-foreground" : `text-2xl font-semibold sm:text-3xl ${tone === "pink" ? "text-pink-deep" : "text-blue-deep"}`}`}>{value}</p>
                 </div>
               ))}
             </div>
@@ -158,25 +156,22 @@ function Index() {
 
           <section id="cuenta" className="relative z-10 scroll-mt-10 bg-background px-6 py-24">
             <Reveal>
-              <SectionTitle kicker="Falta muy poco" title="Cuenta regresiva" />
-              <p className="mb-8 text-center font-display text-xl text-foreground">{EVENT.dateLabel} · {EVENT.timeLabel}</p>
+              <SectionTitle kicker="Falta muy poco" title="Cuenta regresiva" prominent />
+              <div className="mb-9 space-y-2 text-center font-display font-semibold">
+                <p className="text-3xl leading-tight text-pink-deep sm:text-4xl">{EVENT.dateLabel}</p>
+                <p className="text-4xl text-blue-deep sm:text-5xl">{EVENT.timeLabel}</p>
+              </div>
               <Countdown />
+              <CalendarReminder />
             </Reveal>
           </section>
 
           <section className="relative z-10 border-y border-pink-soft/60 bg-pink-soft/45 px-6 py-24">
             <Reveal>
-              <SectionTitle kicker="Nuestro día" title="Cronograma" />
+              <SectionTitle kicker="Nuestro día" title="Cronograma" prominent />
               <p className="text-center font-display text-2xl text-foreground">{EVENT.welcomeTitle}</p>
             </Reveal>
-            <div className="mx-auto mt-12 grid max-w-6xl items-start gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-              <Reveal className="lg:sticky lg:top-8">
-                <ImageCarousel
-                  label="Momentos del cronograma"
-                  images={EVENT.schedule.map((item, index) => ({ src: SCENES[index]?.url ?? "", alt: item.title }))}
-                />
-                <p className="mt-4 text-center text-xs uppercase tracking-[0.2em] text-muted-foreground">Las imágenes cambian en un mismo marco</p>
-              </Reveal>
+            <div className="mx-auto mt-12 max-w-3xl">
               <ol className="relative space-y-5 before:absolute before:bottom-8 before:left-6 before:top-8 before:w-px before:bg-blue-soft">
                 {EVENT.schedule.map((item, index) => {
                   const ScheduleIcon = SCHEDULE_ICONS[index] ?? PartyPopper;
@@ -203,18 +198,14 @@ function Index() {
           <section className="relative z-10 border-b border-blue-soft/60 bg-blue-soft/40 px-6 py-24">
             <div className="mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-2">
               <Reveal className="text-center md:text-left">
-                <SectionTitle kicker="Dress code" title="El dress code es blanco" />
+                <SectionTitle kicker="Dress code" title="El dress code es blanco" subtitle={EVENT.dressCodeTranslation} />
                 <p className="mx-auto max-w-xl leading-relaxed text-muted-foreground md:mx-0">Queremos que todos formen parte de esta celebración vistiendo de blanco.</p>
-                <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
-                  {EVENT.outfitStyles.map((style, index) => (
-                    <span key={style} className={`rounded-full border bg-card px-4 py-2 font-display text-base ${index % 2 ? "border-blue-soft text-blue-deep" : "border-pink-soft text-pink-deep"}`}>{style}</span>
-                  ))}
-                </div>
+                <p className="text-reveal-gradient mt-8 text-center font-display text-3xl font-semibold sm:text-4xl">{EVENT.outfitHighlight}</p>
               </Reveal>
               <Reveal delay={120}>
                 <ImageCarousel
                   label="Ideas de vestimenta blanca"
-                  images={OUTFITS.map((image, index) => ({ src: image.url, alt: EVENT.outfitStyles[index] ?? "Vestimenta blanca" }))}
+                  images={OUTFITS.map((image, index) => ({ src: image.url, alt: EVENT.outfitAlts[index] ?? "Vestimenta blanca" }))}
                   className="mx-auto max-w-md -rotate-1 transition duration-500 hover:rotate-0"
                 />
               </Reveal>
@@ -227,12 +218,7 @@ function Index() {
             <Reveal>
               <SectionTitle kicker="Con mucho cariño" title={EVENT.wishesTitle} />
               <p className="mx-auto max-w-xl text-center text-muted-foreground">{EVENT.wishesText}</p>
-              <div className="mx-auto mt-8 max-w-xl rounded-3xl border border-pink-soft bg-pink-soft/30 p-5 sm:p-7">
-                <label htmlFor="parents-message" className="mb-3 flex items-center gap-2 font-display text-xl text-foreground">
-                  <MessageCircle className="size-5 text-pink-deep" strokeWidth={1.5} /> {EVENT.wishesLabel}
-                </label>
-                <textarea id="parents-message" value={message} onChange={(event) => setMessage(event.target.value)} maxLength={1000} rows={4} className="w-full rounded-xl border border-input bg-card p-4 text-foreground outline-none focus:ring-2 focus:ring-blue-soft" />
-              </div>
+              <Wishes />
               <h3 className="mt-12 text-center font-display text-3xl text-foreground">{EVENT.predictionTitle}</h3>
               <div className="mx-auto mt-6 flex max-w-sm gap-4">
                 <Button variant="outline" onClick={() => setPrediction("nino")} aria-pressed={prediction === "nino"} className={`h-12 flex-1 ${prediction === "nino" ? "border-blue-deep bg-blue-soft text-blue-deep" : "border-blue-soft"}`}>NIÑO 💙</Button>
@@ -248,8 +234,8 @@ function Index() {
               <div className="mx-auto mt-10 max-w-sm rounded-3xl border border-blue-soft bg-card px-8 py-9 shadow-soft">
                 <IconBadge icon={Heart} tone="pink" className="mx-auto size-14" />
                 <h3 className="mt-4 font-script text-4xl text-foreground">{EVENT.tipTitle}</h3>
-                <p className="mt-5 text-sm font-medium uppercase tracking-[0.2em] text-blue-deep">Yape</p>
-                <p className="mt-2 font-display text-3xl text-foreground">{EVENT.yapeNumber}</p>
+                <img src={yapeLogo.url} alt="Yape" className="mx-auto mt-5 size-16 object-contain" loading="lazy" />
+                <p className="mt-3 font-display text-4xl font-semibold text-foreground">{EVENT.yapeDisplay}</p>
                 <Button variant="outline" className="mt-5 rounded-full" onClick={async () => {
                   try {
                     await navigator.clipboard.writeText(EVENT.yapeNumber);
@@ -267,8 +253,8 @@ function Index() {
 
           <section id="rsvp" className="relative z-10 bg-blue-soft/40 px-6 py-24">
             <Reveal>
-              <SectionTitle kicker="Te esperamos" title="Confirma tu asistencia" />
-              <Rsvp prediction={prediction} setPrediction={setPrediction} message={message} />
+              <SectionTitle kicker="Te esperamos" title="Confirma tu asistencia" prominent />
+              <Rsvp prediction={prediction} setPrediction={setPrediction} message="" />
             </Reveal>
           </section>
 
@@ -306,7 +292,7 @@ function Index() {
               />
             ))}
             <Reveal>
-              <p className="text-reveal-gradient font-script text-4xl sm:text-5xl">{EVENT.parents}</p>
+              <p className="font-script text-5xl sm:text-6xl"><ParentsNames /></p>
               <Divider />
               <p className="mx-auto max-w-2xl rounded-3xl bg-card/80 p-6 font-display text-3xl italic leading-snug text-foreground sm:text-4xl">
                 “Sea niño o niña, ya es el amor más grande de nuestras vidas. ¡Gracias por acompañarnos en esta aventura!”

@@ -1,5 +1,10 @@
 # Roadmap
 
+- [ ] Ampliar fecha, hora, encabezados y nombres; simplificar cronograma y vestimenta automática.
+- [ ] Añadir recordatorio de calendario y actualizar Yape con logo.
+- [ ] Añadir envío independiente y publicación de nuevos mensajes, manteniendo privados los RSVP.
+- [ ] Verificar cambios, recordatorio y guardado público de mensajes.
+
 - [x] Crear otra composición de papelería elegante, conservando datos, carruseles y apertura dividida.
 
 - [x] Paleta rosa pastel + azul pastel (revelación de género)

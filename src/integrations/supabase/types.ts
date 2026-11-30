@@ -14,6 +14,27 @@ export type Database = {
   }
   public: {
     Tables: {
+      guest_wishes: {
+        Row: {
+          created_at: string
+          guest_name: string
+          id: string
+          message: string
+        }
+        Insert: {
+          created_at?: string
+          guest_name: string
+          id?: string
+          message: string
+        }
+        Update: {
+          created_at?: string
+          guest_name?: string
+          id?: string
+          message?: string
+        }
+        Relationships: []
+      }
       rsvps: {
         Row: {
           attending: boolean

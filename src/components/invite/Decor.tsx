@@ -57,10 +57,11 @@ export function Divider() {
   );
 }
 
-export function SectionTitle({ kicker, title }: { kicker: string; title: string }) {
+export function SectionTitle({ kicker, title, prominent = false, subtitle }: { kicker: string; title: string; prominent?: boolean; subtitle?: string }) {
   return (
     <div className="text-center">
-      <p className="text-muted-foreground text-[10px] font-medium uppercase tracking-[0.22em]">{kicker}</p>
+      <p className={prominent ? "font-display text-3xl font-semibold text-blue-deep sm:text-4xl" : "text-muted-foreground text-[10px] font-medium uppercase tracking-[0.22em]"}>{kicker}</p>
+      {subtitle && <p className="mt-1 text-base text-muted-foreground">{subtitle}</p>}
       <h2 className="mt-3 font-display text-4xl font-medium text-foreground sm:text-5xl">{title}</h2>
       <Divider />
     </div>

@@ -9,6 +9,9 @@ describe("Confirmed celebration details", () => {
     expect(new Date(EVENT.dateISO).toISOString()).toBe("2027-01-09T21:00:00.000Z");
   });
   it("uses the confirmed Yape number", () => {
-    expect(EVENT.yapeNumber).toBe("934621746");
+    expect(EVENT.yapeNumber).toBe("918424830");
+  });
+  it("keeps the WhatsApp number unchanged", () => {
+    expect(EVENT.whatsapp).toBe("51934621746");
   });
 });
