@@ -23,6 +23,61 @@ export function FloatingDecor({ dense = false }: { dense?: boolean }) {
   );
 }
 
+type Ball = {
+  size: number;
+  top: string;
+  left: string;
+  tone: "pink" | "blue";
+  blur: number;
+  dur: number;
+  delay: number;
+  opacity: number;
+};
+
+const BALLS: Ball[] = [
+  { size: 210, top: "2%", left: "-8%", tone: "pink", blur: 30, dur: 15, delay: 0, opacity: 0.5 },
+  { size: 150, top: "10%", left: "76%", tone: "blue", blur: 24, dur: 12, delay: 1.4, opacity: 0.46 },
+  { size: 92, top: "30%", left: "10%", tone: "blue", blur: 14, dur: 10, delay: 0.6, opacity: 0.42 },
+  { size: 128, top: "64%", left: "82%", tone: "pink", blur: 22, dur: 14, delay: 2.1, opacity: 0.46 },
+  { size: 176, top: "74%", left: "-4%", tone: "blue", blur: 28, dur: 16, delay: 0.9, opacity: 0.46 },
+  { size: 68, top: "46%", left: "88%", tone: "pink", blur: 10, dur: 9, delay: 1.1, opacity: 0.45 },
+  { size: 60, top: "20%", left: "44%", tone: "pink", blur: 12, dur: 11, delay: 2.6, opacity: 0.3 },
+  { size: 84, top: "86%", left: "38%", tone: "blue", blur: 16, dur: 13, delay: 0.3, opacity: 0.36 },
+];
+
+const FRONT: Ball[] = [
+  { size: 260, top: "58%", left: "-16%", tone: "pink", blur: 46, dur: 18, delay: 0.5, opacity: 0.3 },
+  { size: 220, top: "0%", left: "68%", tone: "blue", blur: 42, dur: 20, delay: 1.8, opacity: 0.26 },
+  { size: 150, top: "84%", left: "58%", tone: "pink", blur: 34, dur: 15, delay: 2.4, opacity: 0.24 },
+];
+
+export function Bokeh({ front = false }: { front?: boolean }) {
+  const balls = front ? FRONT : BALLS;
+  return (
+    <div
+      aria-hidden
+      className={`pointer-events-none absolute inset-0 overflow-hidden ${front ? "z-20" : "z-0"}`}
+    >
+      {balls.map((b, i) => (
+        <span
+          key={i}
+          className={`bokeh absolute rounded-full ${b.tone === "pink" ? "bg-pink" : "bg-blue"}`}
+          style={{
+            width: b.size,
+            height: b.size,
+            top: b.top,
+            left: b.left,
+            opacity: b.opacity,
+            filter: `blur(${b.blur}px)`,
+            animationDuration: `${b.dur}s`,
+            animationDelay: `${b.delay}s`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
 export function Reveal({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {

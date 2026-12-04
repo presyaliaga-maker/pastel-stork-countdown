@@ -145,6 +145,22 @@ body { font-family: var(--font-sans); }
 @utility shadow-soft { box-shadow: var(--shadow-soft); }
 @utility text-reveal-gradient { background-image: var(--gradient-reveal-ink); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
+/* Esferas pastel desenfocadas que enmarcan el sobre */
+@keyframes bokeh {
+  0%,100% { transform: translate3d(0,0,0) scale(1); }
+  33% { transform: translate3d(22px,-30px,0) scale(1.1); }
+  66% { transform: translate3d(-18px,18px,0) scale(.92); }
+}
+@keyframes halo { 0%,100% { opacity: .8; transform: scale(1); } 50% { opacity: 1; transform: scale(1.07); } }
+.bokeh { animation: bokeh ease-in-out infinite; will-change: transform; }
+.env-halo {
+  background:
+    radial-gradient(circle at 34% 46%, color-mix(in oklab, var(--pink) 46%, transparent) 0 28%, transparent 70%),
+    radial-gradient(circle at 66% 54%, color-mix(in oklab, var(--blue) 46%, transparent) 0 28%, transparent 70%);
+  filter: blur(26px);
+  animation: halo 6s ease-in-out infinite;
+}
+
 @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-14px) } }
 @keyframes drift { 0% { transform: translateY(105vh) rotate(0) ; opacity:0 } 10%{opacity:.9} 100% { transform: translateY(-15vh) rotate(25deg); opacity: 0 } }
 @keyframes twinkle { 0%,100% { opacity: .25; transform: scale(.8) } 50% { opacity: 1; transform: scale(1.1) } }
