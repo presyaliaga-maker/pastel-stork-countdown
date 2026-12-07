@@ -9,11 +9,11 @@ import { publishWish } from "@/lib/wishes.functions";
 import { wishesQuery } from "@/lib/wishes-query";
 import { wishInput } from "@/lib/wishes-schema";
 
-export function Wishes() {
+export function Wishes({ guestName = "" }: { guestName?: string }) {
   const { data: wishes } = useSuspenseQuery(wishesQuery());
   const queryClient = useQueryClient();
   const publish = useServerFn(publishWish);
-  const [name, setName] = useState("");
+  const [name, setName] = useState(guestName);
   const [message, setMessage] = useState("");
   const [invalid, setInvalid] = useState(false);
   const mutation = useMutation({

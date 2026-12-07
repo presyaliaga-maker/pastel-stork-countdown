@@ -14,8 +14,8 @@ const schema = z.object({
 const field =
   "w-full rounded-md border border-input bg-card px-4 py-3 text-foreground outline-none transition focus:border-pink-deep focus:ring-2 focus:ring-pink-soft";
 
-export function Rsvp({ prediction, setPrediction, message }: { message: string; prediction: "nino" | "nina" | null; setPrediction: (p: "nino" | "nina") => void }) {
-  const [name, setName] = useState("");
+export function Rsvp({ prediction, setPrediction, message, guestName = "" }: { message: string; guestName?: string; prediction: "nino" | "nina" | null; setPrediction: (p: "nino" | "nina") => void }) {
+  const [name, setName] = useState(guestName);
   const [attending, setAttending] = useState<boolean | null>(null);
   const [companions, setCompanions] = useState(0);
   const [error, setError] = useState("");

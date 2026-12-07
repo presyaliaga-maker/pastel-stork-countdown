@@ -67,7 +67,7 @@ export function Bokeh({ front = false }: { front?: boolean }) {
             height: b.size,
             top: b.top,
             left: b.left,
-            opacity: b.opacity,
+            opacity: b.opacity * 0.55,
             filter: `blur(${b.blur}px)`,
             animationDuration: `${b.dur}s`,
             animationDelay: `${b.delay}s`,

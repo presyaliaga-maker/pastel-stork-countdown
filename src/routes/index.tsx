@@ -30,6 +30,7 @@ import { CalendarReminder } from "@/components/invite/CalendarReminder";
 import { ParentsNames } from "@/components/invite/ParentsNames";
 import { Wishes } from "@/components/invite/Wishes";
 import { wishesQuery } from "@/lib/wishes-query";
+import { guestNameFromSearch } from "@/lib/guest";
 import { FloatingDecor, Reveal, SectionTitle, Divider } from "@/components/invite/Decor";
 import { Button } from "@/components/ui/button";
 import yapeLogo from "@/assets/yape-logo.png.asset.json";
@@ -38,6 +39,10 @@ import outfit1 from "@/assets/white-outfit-1.webp.asset.json";
 import outfit2 from "@/assets/white-outfit-2.webp.asset.json";
 
 export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>) => {
+    const invitado = guestNameFromSearch(search);
+    return invitado ? { invitado } : {};
+  },
   loader: async ({ context }) => { await context.queryClient.ensureQueryData(wishesQuery()); },
   head: () => ({
     meta: [
@@ -82,6 +87,8 @@ function Marquee() {
 }
 
 function Index() {
+  const { invitado } = Route.useSearch();
+  const guestName = invitado ?? "";
   const [opened, setOpened] = useState(false);
   const [prediction, setPrediction] = useState<"nino" | "nina" | null>(null);
   const [copied, setCopied] = useState(false);
@@ -90,11 +97,15 @@ function Index() {
   const waText = encodeURIComponent(`¡Hola ${EVENT.parents}! Recibí la invitación a la revelación de género 🤍`);
 
   const open = () => {
-    music.current?.start();
     window.setTimeout(() => {
       setOpened(true);
       window.scrollTo({ top: 0 });
     }, 2600);
+    try {
+      music.current?.start();
+    } catch {
+      // El invitado puede iniciar la música con su botón si el navegador la bloquea.
+    }
   };
 
   const details: { label: string; value: string; icon: Icon; tone: "pink" | "blue" }[] = [
@@ -107,7 +118,7 @@ function Index() {
     <main className="relative min-h-screen overflow-x-hidden bg-background">
       <MusicPlayer ref={music} visible={opened} />
       {!opened ? (
-        <Envelope onOpen={open} />
+        <Envelope onOpen={open} guestName={guestName} />
       ) : (
         <div className="animate-rise">
           <FloatingDecor />
@@ -121,6 +132,11 @@ function Index() {
             <p className="animate-rise inline-flex items-center gap-2 rounded-full border border-pink-soft bg-card px-5 py-2 text-[10px] uppercase tracking-[0.3em] text-pink-deep shadow-soft sm:text-xs">
               <Baby className="size-4" strokeWidth={1.5} /> Revelación de género
             </p>
+            {guestName && (
+              <p className="animate-rise mt-6 max-w-2xl text-sm uppercase tracking-[0.16em] text-muted-foreground sm:text-base" style={{ animationDelay: ".08s" }}>
+                {EVENT.heroGuestLabel} <strong className="mt-1 block break-words font-display text-3xl font-semibold normal-case tracking-normal text-foreground sm:text-4xl">{guestName}</strong>
+              </p>
+            )}
             <p className="text-reveal-gradient animate-rise mt-8 font-script text-5xl leading-none sm:text-7xl" style={{ animationDelay: ".15s" }}>
               <ParentsNames />
             </p>
@@ -218,7 +234,7 @@ function Index() {
             <Reveal>
               <SectionTitle kicker="Con mucho cariño" title={EVENT.wishesTitle} />
               <p className="mx-auto max-w-xl text-center text-muted-foreground">{EVENT.wishesText}</p>
-              <Wishes />
+              <Wishes guestName={guestName} />
               <h3 className="mt-12 text-center font-display text-3xl text-foreground">{EVENT.predictionTitle}</h3>
               <div className="mx-auto mt-6 flex max-w-sm gap-4">
                 <Button variant="outline" onClick={() => setPrediction("nino")} aria-pressed={prediction === "nino"} className={`h-12 flex-1 ${prediction === "nino" ? "border-blue-deep bg-blue-soft text-blue-deep" : "border-blue-soft"}`}>NIÑO 💙</Button>
@@ -254,7 +270,7 @@ function Index() {
           <section id="rsvp" className="relative z-10 bg-blue-soft/40 px-6 py-24">
             <Reveal>
               <SectionTitle kicker="Te esperamos" title="Confirma tu asistencia" prominent />
-              <Rsvp prediction={prediction} setPrediction={setPrediction} message="" />
+              <Rsvp prediction={prediction} setPrediction={setPrediction} message="" guestName={guestName} />
             </Reveal>
           </section>
 

@@ -5,6 +5,8 @@ export const EVENT = {
   openHint: "Toca el sobre para abrirlo",
   envelopeTitle: "Revelación de género",
   envelopeSubtitle: "y baby shower",
+  guestLabel: "Especialmente para",
+  heroGuestLabel: "Una invitación con mucho cariño para",
   welcomeTitle: "¡Bienvenidos a nuestra celebración! 💗💙",
   wishesTitle: "Unas palabras para los papitos",
   wishesText: "Un consejo, un deseo o unas palabras de cariño para esta nueva aventura como papás primerizos.",
